@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+  <h2>User Profile</h2>
+  <div class="card p-3">
+    <div class="row">
+      <div class="col-md-3">
+        {% if user.profile_pic %}
+          <img src="{{ url_for('static', filename='uploads/' ~ user.profile_pic) }}" class="img-fluid rounded-circle">
+        {% else %}
+          <p>No profile picture</p>
+        {% endif %}
+      </div>
+      <div class="col-md-9">
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Address:</strong> {{ user.address }}</p>
+        <p><strong>Course:</strong> {{ user.course }}</p>
+        <p><strong>Score:</strong> {{ user.score }}</p>
+        <p><strong>DOB:</strong> {{ user.dob }}</p>
+        <p><strong>Age:</strong> {{ user.age }}</p>
+        <p><strong>Role:</strong> {{ user.role }}</p>
+      </div>
+    </div>
+  </div>
+{% endblock %}
